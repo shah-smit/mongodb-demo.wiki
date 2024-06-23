@@ -93,7 +93,7 @@ print("Execution time: " + executionTime + " ms");
 ```
 
 
-**** Display top Max(Sum(Txn_AMT)) limit 10 only last 3 years ****
+** Display top Max(Sum(Txn_AMT)) limit 10 only last 3 years **
 ```javascript
 // Capture the start time
 var startTime = new Date();
