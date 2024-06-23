@@ -16,6 +16,8 @@ Time for Entire run with data generation: 1 hr 18 min 12secs
 
 For Querying to 10 as above query, for records count: 11,645,583, took 338359ms i.e ~6min
 
+For Querying top 10 as above query with timestamp frame 3 years for records count: 11,645,583, took 80358 ms (~1min)
+
 --
 
 
@@ -43,6 +45,8 @@ Query
 
 Limit 1 (Show only 1 record) -- SUM(TXN_AMT) GROUP BY account_id LIMIT 1 (max SUM(TXN_AMT)) - `5568 ms`
 
+
+### Code Used
 
 
 ****Display top Max(Sum(Txn_AMT)) limit 10****
