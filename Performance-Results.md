@@ -2,7 +2,9 @@ Welcome to the mongodb-demo wiki!
 
 ### With 5 Million
 
+Loading the whole data into memory and dumping into MongoDB (Mac lagged to die - after 1.5HR)
 
+Hence went into loading in 100K Chunks - taking approx 35 seconds per 100K.
 
 ### With 1 Million
 
