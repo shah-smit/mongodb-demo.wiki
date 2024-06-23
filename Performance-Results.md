@@ -18,6 +18,8 @@ For Querying to 10 as above query, for records count: 11,645,583, took 338359ms 
 
 For Querying top 10 as above query with timestamp frame 3 years for records count: 11,645,583, took 80358 ms (~1min)
 
+For Querying top 10 as above query with timestamp frame 3 years for records count: 11,645,583, took
+
 --
 
 
