@@ -95,7 +95,8 @@ print("Execution time: " + executionTime + " ms");
 ```
 
 
-** Display top Max(Sum(Txn_AMT)) limit 10 only last 3 years **
+**** Display top Max(Sum(Txn_AMT)) limit 10 only last 3 years ****
+
 ```javascript
 // Capture the start time
 var startTime = new Date();
@@ -128,5 +129,104 @@ var executionTime = endTime - startTime;
 print("Execution time: " + executionTime + " ms");
 ```
 
+**** Code to generate random data to add to MongoDB ****
 
+
+```python
+import random
+import uuid
+import datetime
+import pymongo
+from pymongo import MongoClient, InsertOne
+import string
+
+# Connect to MongoDB (modify the connection string as needed)
+client = MongoClient("mongodb://localhost:27017/")
+db = client['test_database']
+collection = db['test_timeseries']
+
+# Ensure the collection is a timeseries collection (you only need to run this once)
+try:
+    db.create_collection("test_timeseries", timeseries={"timeField": "timestamp"})
+    # Create indexes on account_id and cust_id
+    collection.create_index("account_id")
+    collection.create_index("cust_id")
+except pymongo.errors.CollectionInvalid:
+    pass  # Collection already exists
+
+
+
+# List of txn_typ_cd values
+txn_typ_cd_list = [114, 116, 117, 118, 119, 220, 221, 222, 223, 224, 655, 994, 993]
+
+# Function to generate random timestamp within the last 10 years
+def random_timestamp(start, end):
+    return start + datetime.timedelta(
+        seconds=random.randint(0, int((end - start).total_seconds())),
+    )
+
+# Function to generate a random string of letters and digits
+def random_string(length=10):
+    letters_and_digits = string.ascii_letters + string.digits
+    return ''.join(random.choice(letters_and_digits) for i in range(length))
+
+# Generate data
+start_date = datetime.datetime.now() - datetime.timedelta(days=365*10)
+end_date = datetime.datetime.now()
+
+# Number of records to generate
+num_records = 1000000
+
+start_time = datetime.datetime.now()
+print(f"Generation Start Time: {start_time}")
+
+data = []
+for x in range(num_records):
+    record = {
+        "txn_id": str(uuid.uuid4()),
+        "account_id": str(random.randint(1, 3000000)),
+        "txn_amt": round(random.uniform(10.0, 10000.0), 2),
+        "txn_typ_cd": random.choice(txn_typ_cd_list),
+        "cust_id": str(random.randint(1, 3000000)),
+        "timestamp": random_timestamp(start_date, end_date),
+    }
+    # Adding 100 random additional string columns
+    for i in range(100):
+        record[f'random_col_{i+1}'] = random_string(10)
+    data.append(InsertOne(record))
+
+    # if x != 0 and x % 100000 == 0:
+    #     in_start_time = datetime.datetime.now()
+    #     print(f"Insertion of 100000 records Start Time: {in_start_time}")
+    #     collection.bulk_write(data)
+
+    #     in_end_time = datetime.datetime.now()
+    #     print(f"Insertion of 100000 records End Time: {in_end_time}")
+
+    #     # Calculate the duration of the method execution
+    #     duration = in_end_time - in_start_time
+    #     print(f"Insertion of 100000 records Duration: {duration}")
+    #     data = []
+
+end_time = datetime.datetime.now()
+print(f"Generation End Time: {end_time}")
+
+# Calculate the duration of the method execution
+duration = end_time - start_time
+print(f"Generation Duration: {duration}")
+
+in_start_time = datetime.datetime.now()
+print(f"Insertion of {num_records} records Start Time: {in_start_time}")
+collection.bulk_write(data)
+
+in_end_time = datetime.datetime.now()
+print(f"Insertion of {num_records} records End Time: {in_end_time}")
+
+# Calculate the duration of the method execution
+duration = in_end_time - in_start_time
+print(f"Insertion of {num_records} records Duration: {duration}")
+
+
+print(f"Inserted {num_records} records into the collection.")
+```
 
