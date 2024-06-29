@@ -1,5 +1,10 @@
 Welcome to the mongodb-demo wiki!
 
+### With 14 Million
+
+To run the same query as below with Top 10, took ~3 minutes: 227023ms (to be exact) for 14645583 (14 million records)
+
+
 ### With 5 Million
 
 Loading the whole data into memory and dumping into MongoDB (Mac lagged to die - after 1.5HR)
